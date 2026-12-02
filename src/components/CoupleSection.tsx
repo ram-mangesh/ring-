@@ -40,9 +40,9 @@ export const CoupleSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.9 }}
-            className="col-span-2 order-3 mx-auto w-full max-w-[180px] sm:max-w-[240px] lg:col-span-1 lg:order-2 lg:max-w-none"
+            className="col-span-2 order-3 mx-auto w-full max-w-[250px] sm:max-w-[300px] lg:col-span-1 lg:order-2 lg:max-w-none"
           >
-            <CinematicFrame aspectRatio="aspect-[4/5] lg:aspect-[2/3]">
+            <CinematicFrame aspectRatio="aspect-[2/3]">
               <img
                 src="/assets/images/couple-portrait-whatsapp.jpeg"
                 alt={`${couple.groom.name} & ${couple.bride.name}`}

@@ -67,7 +67,7 @@ export const weddingConfig: WeddingConfig = {
 
   invocation: {
     ganeshaMantra: {
-      sanskrit: "❀ ॥ श्री गणेशाय नमः ॥ ❀",
+      sanskrit: "॥ श्री गणेशाय नमः ॥",
       meaning:
         "श्री गणेशाच्या आशीर्वादाने प्रेम, सौहार्द आणि सहजीवनाच्या या सुंदर प्रवासाची सुरुवात करीत आहोत."
     },
