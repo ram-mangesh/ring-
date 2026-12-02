@@ -78,16 +78,6 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
     }
   }, [handleFinish, isOpen, isPlaying, onOpen]);
 
-  useEffect(() => {
-    if (isOpen || isPlaying) return;
-
-    const timeout = window.setTimeout(() => {
-      void handleStartInvitation();
-    }, 1200);
-
-    return () => window.clearTimeout(timeout);
-  }, [handleStartInvitation, isOpen, isPlaying]);
-
   if (isOpen && isCompleted) return null;
 
   return (
