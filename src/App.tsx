@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { OpeningCover } from './components/OpeningCover';
-import { AudioController } from './components/AudioController';
+import { AudioController, type AudioControllerHandle } from './components/AudioController';
 import { HeroSection } from './components/HeroSection';
 import { CoupleSection } from './components/CoupleSection';
 import { CountdownSection } from './components/CountdownSection';
@@ -12,6 +12,7 @@ import { CustomCursor } from './components/ui/CustomCursor';
 export function App() {
   const [hasOpened, setHasOpened] = useState(false);
   const [hasRevealed, setHasRevealed] = useState(false);
+  const audioControllerRef = useRef<AudioControllerHandle>(null);
 
   const handleOpenInvitation = () => {
     setHasOpened(true);
@@ -34,11 +35,12 @@ export function App() {
       <OpeningCover
         isOpen={hasOpened}
         onOpen={handleOpenInvitation}
+        onStartAudio={() => audioControllerRef.current?.playFromUserGesture()}
         onComplete={() => setHasRevealed(true)}
       />
 
       {/* 2. Floating Background Audio Controller */}
-      <AudioController autoPlayTrigger />
+      <AudioController ref={audioControllerRef} autoPlayTrigger />
 
       {/* 3. Main Wedding Invitation Content */}
       <main className="relative z-10">

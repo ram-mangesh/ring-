@@ -1,4 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { Volume2, VolumeX, Music } from 'lucide-react';
 import { weddingConfig } from '../config/wedding';
 
@@ -6,10 +13,14 @@ interface AudioControllerProps {
   autoPlayTrigger?: boolean;
 }
 
-export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigger }) => {
+export interface AudioControllerHandle {
+  playFromUserGesture: () => void;
+}
+
+export const AudioController = forwardRef<AudioControllerHandle, AudioControllerProps>(
+  ({ autoPlayTrigger }, ref) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const hasStartedRef = useRef(false);
-  const hasPlayedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -29,12 +40,21 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
       if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
         hasStartedRef.current = true;
       }
-      hasPlayedRef.current = true;
       setIsPlaying(true);
     } catch (error) {
       console.warn('Audio playback was blocked or failed:', error);
     }
   }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      playFromUserGesture: () => {
+        void playAudio();
+      },
+    }),
+    [playAudio]
+  );
 
   useEffect(() => {
     if (autoPlayTrigger && audioRef.current && !hasInteracted) {
@@ -42,21 +62,6 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
       void playAudio();
     }
   }, [autoPlayTrigger, hasInteracted, playAudio]);
-
-  useEffect(() => {
-    if (!autoPlayTrigger) return;
-
-    const retryPlaybackAfterGesture = () => {
-      if (!hasPlayedRef.current && !isPlaying) void playAudio();
-    };
-
-    document.addEventListener('pointerdown', retryPlaybackAfterGesture);
-    document.addEventListener('keydown', retryPlaybackAfterGesture);
-    return () => {
-      document.removeEventListener('pointerdown', retryPlaybackAfterGesture);
-      document.removeEventListener('keydown', retryPlaybackAfterGesture);
-    };
-  }, [autoPlayTrigger, isPlaying, playAudio]);
 
   const toggleAudio = () => {
     if (!audioRef.current) return;
@@ -77,7 +82,6 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
         preload="auto"
         className="hidden"
         onPlay={() => {
-          hasPlayedRef.current = true;
           setIsPlaying(true);
         }}
         onPause={() => setIsPlaying(false)}
@@ -136,4 +140,7 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
       </aside>
     </>
   );
-};
+  }
+);
+
+AudioController.displayName = 'AudioController';

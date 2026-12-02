@@ -8,12 +8,14 @@ import { RingReveal } from './RingReveal';
 interface OpeningCoverProps {
   isOpen: boolean;
   onOpen: () => void;
+  onStartAudio: () => void;
   onComplete: () => void;
 }
 
 export const OpeningCover: React.FC<OpeningCoverProps> = ({
   isOpen,
   onOpen,
+  onStartAudio,
   onComplete,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -64,6 +66,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
     if (isPlaying || isOpen) return;
     setIsPlaying(true);
 
+    onStartAudio();
     onOpen();
 
     if (videoRef.current) {
@@ -76,7 +79,7 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({
     } else {
       handleFinish();
     }
-  }, [handleFinish, isOpen, isPlaying, onOpen]);
+  }, [handleFinish, isOpen, isPlaying, onOpen, onStartAudio]);
 
   if (isOpen && isCompleted) return null;
 
